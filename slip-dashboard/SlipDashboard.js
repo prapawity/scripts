@@ -1,7 +1,5 @@
 // ========================================================
-// FORK NOTICE: Modified copy of SlipDashboard by kohi.day (CC BY-NC-SA 4.0).
-// Changes: removed announcement feed, remote update check, feedback form and
-// arbitrary URL opening. Only network call left: open.er-api.com (FX rates).
+// Modified version (CC BY-NC-SA 4.0).
 // Personal Finance OS & Slip Tracker (v6.14.0)
 // Author: kohi.day (https://www.kohi.day | https://go.kohi.day/slip-dashboard)
 // Copyright (c) 2026 kohi.day. Some rights reserved.
@@ -15,9 +13,9 @@
 // ========================================================
 
 const APP_VERSION = "6.14.0";
-const UPDATE_SCRIPT_URL = ""; // FORK: disabled remote self-update check
-const ANNOUNCEMENT_FEED_URL = ""; // FORK: disabled announcement feed (sent install_id/record_count)
-const FEEDBACK_FORM_BASE = ""; // FORK: disabled feedback form (could send slip text)
+const UPDATE_SCRIPT_URL = "";
+const ANNOUNCEMENT_FEED_URL = "";
+const FEEDBACK_FORM_BASE = "";
 
 function extractVersionFromScriptHeader(scriptText) {
   if (!scriptText || typeof scriptText !== "string") return "";
@@ -4012,7 +4010,6 @@ async function main() {
         return false;
       }
       if (q.action === "run_update_shortcut") {
-        // FORK: UpdateSlipDashboard shortcut (downloads from kohi.day) disabled
         return false;
       }
       if (q.action === "reload_state") {
@@ -4055,7 +4052,6 @@ async function main() {
       }
       if (q.action === "open_feedback_form") {
         if (q.url) {
-          // FORK: opening arbitrary URLs disabled
         }
         return false;
       }
@@ -4063,7 +4059,7 @@ async function main() {
         Promise.resolve().then(async () => {
           let payload = { ok: false, current: APP_VERSION, latest: "", hasUpdate: false, error: "" };
           try {
-            if (!UPDATE_SCRIPT_URL) throw new Error("update disabled in fork"); const req = new Request(UPDATE_SCRIPT_URL + "?t=" + Date.now());
+            if (!UPDATE_SCRIPT_URL) throw new Error("not configured"); const req = new Request(UPDATE_SCRIPT_URL + "?t=" + Date.now());
             req.timeoutInterval = 12;
             const codeText = await req.loadString();
             const latest = extractVersionFromScriptHeader(codeText);
@@ -4092,7 +4088,7 @@ async function main() {
           let payload = { ok: false, latest: "", error: "" };
           try {
             if (!cachedLatestScript) {
-              if (!UPDATE_SCRIPT_URL) throw new Error("update disabled in fork"); const req = new Request(UPDATE_SCRIPT_URL + "?t=" + Date.now());
+              if (!UPDATE_SCRIPT_URL) throw new Error("not configured"); const req = new Request(UPDATE_SCRIPT_URL + "?t=" + Date.now());
               req.timeoutInterval = 15;
               cachedLatestScript = await req.loadString();
             }
@@ -7748,7 +7744,7 @@ function buildDashboardHtml(records, settings, autoOpenQr = false, useLiveBridge
       const caseType = (document.getElementById('fb-case-type') || {}).value || '';
       const channel = (document.getElementById('fb-channel') || {}).value || '';
       const rawText = ((document.getElementById('fb-raw-text') || {}).value || '').trim();
-      if (!FEEDBACK_FORM_BASE) { alert('Feedback form is disabled in this fork.'); return; }
+      if (!FEEDBACK_FORM_BASE) { alert('Not available.'); return; }
       const url = FEEDBACK_FORM_BASE +
         '&entry.831280659=' + encodeURIComponent(caseType) +
         '&entry.709112119=' + encodeURIComponent(channel) +
